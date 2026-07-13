@@ -1,28 +1,53 @@
-import React from "react";
+import React, { useState } from "react";
 
 //include images into your bundle
-import rigoImage from "../../img/rigo-baby.jpg";
+
 
 //create your first component
 const Home = () => {
+	const [todos, setTodos] = useState([]);
+	const [input, setInput] = useState("");
 	return (
-		<div className="text-center">
-            
+		<div className="container mt-5">
+			<h1>todos</h1>
 
-			<h1 className="text-center mt-5">Hello Rigo!</h1>
-			<p>
-				<img src={rigoImage} />
-			</p>
-			<a href="#" className="btn btn-success">
-				If you see this green button... bootstrap is working...
-			</a>
-			<p>
-				Made by{" "}
-				<a href="http://www.4geeksacademy.com">4Geeks Academy</a>, with
-				love!
-			</p>
+			<input
+				type="text"
+				placeholder="What needs to be done?"
+				value={input}
+				onChange={(e) => setInput(e.target.value)}
+				onKeyDown={(e) => {
+					if (e.key === "Enter" && input.trim() !== "") {
+						setTodos([...todos, input])
+						setInput("")
+					}
+				}}
+				/>
+				<ul>
+					
+					{todos.length === 0 ?  (
+						<li>No hay tareas, añadir tareas</li>
+					) : (
+					
+					todos.map((todo, index) => (
+						<li key={index}>
+							{todo}
+							<span
+							className="delete"
+							onClick={() => {
+								setTodos(todos.filter((_, i) => i !== index));
+							}}
+							>
+							
+							❌
+							</span>
+						</li>
+					))
+				)}
+				</ul>
+				<p>{todos.length} items left</p>
 		</div>
-	);
+	); 
 };
 
 export default Home;
